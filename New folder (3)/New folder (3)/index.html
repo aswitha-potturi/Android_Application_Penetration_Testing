@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus AppSec | Premium Android Penetration Testing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0c;
+            --bg-card: rgba(25, 25, 30, 0.6);
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.5);
+            --secondary: #0ea5e9;
+            --accent: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Ambient Background */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background:
+                radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(14, 165, 233, 0.08), transparent 25%);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 12, 0.8);
+            backdrop-filter: blur(20px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #fff, var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            box-shadow: 0 10px 30px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 40px var(--primary-glow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--secondary);
+            background: rgba(14, 165, 233, 0.1);
+            transform: translateY(-5px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+            padding-top: 80px;
+            position: relative;
+        }
+
+        .hero-badge {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero h1 {
+            font-size: clamp(3.5rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            color: var(--text-muted);
+            max-width: 700px;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .student-details {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.5rem 2.5rem;
+            border-radius: 16px;
+            text-align: left;
+            margin-bottom: 3rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .student-details p {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .student-details strong {
+            color: var(--secondary);
+            font-weight: 800;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        /* Features Section */
+        .section {
+            padding: 8rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 3rem 2rem;
+            border-radius: 24px;
+            backdrop-filter: blur(20px);
+            transition: all 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(99, 102, 241, 0.3);
+            background: rgba(25, 25, 30, 0.9);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* Project Access Section */
+        .access-section {
+            background: linear-gradient(to bottom, transparent, rgba(99, 102, 241, 0.05));
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .access-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .access-content h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .access-content p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .resource-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .resource-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            text-decoration: none;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .resource-item:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--primary);
+            transform: translateX(10px);
+        }
+
+        .resource-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .resource-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .resource-arrow {
+            color: var(--secondary);
+            font-size: 1.5rem;
+        }
+
+        /* Animations */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .access-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ambient-bg"></div>
+
+    <nav>
+        <div class="logo">Nexus AppSec</div>
+        <div class="nav-links">
+            <a href="#features">Methodology</a>
+            <a href="#resources">Resources</a>
+            <a href="portfolio/index.html" class="btn btn-primary"
+                style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">View Portfolio</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-badge">OWASP Mobile Top 10 Certified</div>
+        <h1>Secure Your Mobile <br><span>Ecosystem.</span></h1>
+        <p>Enterprise-grade Android penetration testing and vulnerability assessment. We find the flaws before the
+            attackers do.</p>
+
+        <div class="student-details">
+            <p><strong>Project Topic:</strong> Android Application Penetration Testing</p>
+            <p><strong>Student Name:</strong>Lavanya Aswitha Potturi </p>
+            <p style="margin-bottom: 0;"><strong>Email ID:</strong>aswithapotturi@gmail.com</p>
+        </div>
+
+        <div class="hero-cta">
+            <a href="#resources" class="btn btn-primary">Explore The Project</a>
+            <a href="portfolio/index.html" class="btn btn-outline">View Case Studies</a>
+        </div>
+    </section>
+
+    <section class="section" id="features">
+        <div class="section-header">
+            <h2>Our Methodology</h2>
+            <p style="color: var(--text-muted); font-size: 1.2rem;">Comprehensive assessment targeting the deepest
+                layers of your application.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Static Analysis (SAST)</h3>
+                <p>Deep dive into decompiled APKs and Dalvik bytecode. We identify hardcoded API keys, insecure data
+                    storage, and improper platform usage without even running the app.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Dynamic Analysis (DAST)</h3>
+                <p>Runtime behavior monitoring using Burp Suite and MobSF. We intercept API traffic, bypass SSL pinning,
+                    and manipulate network requests to uncover backend flaws.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Dynamic Instrumentation</h3>
+                <p>Leveraging Frida to hook into live processes. We modify application logic on the fly to bypass
+                    biometric authentication, root detection, and execute advanced exploits.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section access-section" id="resources">
+        <div class="access-grid">
+            <div class="access-content">
+                <h2>Project Resources</h2>
+                <p>Get hands-on with the actual tools and targets used in our penetration testing methodology. Explore
+                    the documentation, or try hacking the deliberately vulnerable target app yourself.</p>
+            </div>
+            <div class="resource-list">
+                <a href="portfolio/index.html" class="resource-item">
+                    <div class="resource-info">
+                        <h4>Interactive Portfolio</h4>
+                        <p>View the complete methodology and vulnerability showcases.</p>
+                    </div>
+                    <div class="resource-arrow">&rarr;</div>
+                </a>
+                <a href="viewer?file=vulnerable_app/README.md" class="resource-item">
+                    <div class="resource-info">
+                        <h4>Vulnerable Target App</h4>
+                        <p>Access the source code of our deliberately flawed Android app.</p>
+                    </div>
+                    <div class="resource-arrow">&rarr;</div>
+                </a>
+                <a href="viewer?file=README.md" class="resource-item">
+                    <div class="resource-info">
+                        <h4>Project Documentation</h4>
+                        <p>Read the comprehensive setup guides and test findings.</p>
+                    </div>
+                    <div class="resource-arrow">&rarr;</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer
+        style="text-align: center; padding: 4rem; border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-muted);">
+        <p>Built for the Android Application Penetration Testing Project &copy; 2026</p>
+    </footer>
+</body>
+
+</html>

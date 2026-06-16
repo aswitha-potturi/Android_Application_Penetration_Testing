@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Android Penetration Testing | Portfolio</title>
+    <meta name="description" content="A comprehensive vulnerability assessment and penetration testing portfolio for Android applications.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/portfolio/styles.css">
+</head>
+<body>
+    <div class="background-grid"></div>
+    <div class="glow-orb"></div>
+
+    <header>
+        <nav>
+            <div class="logo">App<span class="highlight">Sec</span></div>
+            <ul class="nav-links">
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#tools">Tools</a></li>
+                <li><a href="#findings">Findings</a></li>
+                <li><a href="#outcome">Outcome</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content fade-in">
+                <div class="badge">Security Assessment</div>
+                <h1>Android Application <br><span class="gradient-text">Penetration Testing</span></h1>
+                <p id="typewriter-text" class="mono-text"></p>
+                <div class="cta-buttons">
+                    <a href="#findings" class="btn primary">View Findings</a>
+                    <a href="https://github.com" target="_blank" class="btn secondary">View Repository</a>
+                </div>
+            </div>
+            <div class="hero-visual fade-in-up">
+                <div class="terminal-mock">
+                    <div class="terminal-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="title">analyzer.py</span>
+                    </div>
+                    <div class="terminal-body mono-text">
+                        <p><span class="prompt">root@kalibox:~#</span> python apk_analyzer.py target.apk</p>
+                        <p class="log">[*] Decompiling with Apktool (Manifest & Resources)...</p>
+                        <p class="log success">[+] Successfully completed.</p>
+                        <p class="log">[*] Running static analysis against OWASP Top 10...</p>
+                        <p class="log warning">[!] Warning: Insecure Data Storage found (M2)</p>
+                        <p class="log error">[!] Critical: Hardcoded API Keys detected (M9)</p>
+                        <p class="prompt cursor-blink">_</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="overview glass-panel fade-in-scroll" id="overview">
+            <div class="section-header">
+                <h2>Project <span class="highlight">Objective</span></h2>
+                <div class="line"></div>
+            </div>
+            <p>To explore and apply ethical hacking techniques to assess the security of Android mobile applications. The project aims to identify vulnerabilities such as insecure data storage, weak authentication mechanisms, and exploitable code, helping developers strengthen mobile app security.</p>
+            
+            <div class="key-work-grid mt-4">
+                <div class="work-card">
+                    <div class="icon">🔍</div>
+                    <h3>Static Analysis</h3>
+                    <p>Decompiled APKs, inspected source code, checked for hardcoded secrets, excessive permissions, and insecure configurations.</p>
+                </div>
+                <div class="work-card">
+                    <div class="icon">⚡</div>
+                    <h3>Dynamic Analysis</h3>
+                    <p>Monitored runtime behavior, API endpoints, and performed reverse engineering on live apps.</p>
+                </div>
+                <div class="work-card">
+                    <div class="icon">🛡️</div>
+                    <h3>Exploitation</h3>
+                    <p>Utilized Frida and Burp Suite to simulate real-world attacks such as insecure API calls and session hijacking.</p>
+                </div>
+                <div class="work-card">
+                    <div class="icon">📝</div>
+                    <h3>Remediation</h3>
+                    <p>Suggested actionable remediations and secure coding practices mapped to OWASP Mobile Top 10.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tools fade-in-scroll" id="tools">
+            <div class="section-header text-center">
+                <h2>Tools & <span class="highlight">Environment</span></h2>
+                <p>The arsenal used for reverse engineering and analysis.</p>
+            </div>
+            <div class="tools-grid">
+                <div class="tool-chip">Burp Suite</div>
+                <div class="tool-chip">MobSF</div>
+                <div class="tool-chip">Apktool</div>
+                <div class="tool-chip">Android Studio</div>
+                <div class="tool-chip">Frida</div>
+                <div class="tool-chip">JADX</div>
+                <div class="tool-chip">OWASP MSTG</div>
+            </div>
+        </section>
+
+        <section class="findings fade-in-scroll" id="findings">
+            <div class="section-header">
+                <h2>Vulnerability <span class="highlight">Showcase</span></h2>
+                <div class="line"></div>
+            </div>
+            <div class="findings-container">
+                <!-- Finding 1 -->
+                <div class="finding-card glass-panel interactive">
+                    <div class="finding-header">
+                        <span class="severity critical">CRITICAL</span>
+                        <span class="owasp-id">M9: Reverse Engineering</span>
+                    </div>
+                    <h3>Hardcoded API Keys</h3>
+                    <p class="desc">The application contains hardcoded AWS credentials within the decompiled source code, exposing backend infrastructure.</p>
+                    <div class="code-snippet mono-text">
+                        <div class="code-header">Constants.java</div>
+                        <pre><code>public static final String AWS_ACCESS_KEY = <span class="string">"AKIAIOSFODNN7EX..."</span>;<br>public static final String AWS_SECRET_KEY = <span class="string">"wJalrXUtnFEMI/K..."</span>;</code></pre>
+                    </div>
+                </div>
+
+                <!-- Finding 2 -->
+                <div class="finding-card glass-panel interactive">
+                    <div class="finding-header">
+                        <span class="severity high">HIGH</span>
+                        <span class="owasp-id">M2: Insecure Data Storage</span>
+                    </div>
+                    <h3>Unencrypted SharedPreferences</h3>
+                    <p class="desc">Sensitive user session tokens are stored in plain text within the SharedPreferences XML file.</p>
+                    <div class="code-snippet mono-text">
+                        <div class="code-header">user_secrets.xml</div>
+                        <pre><code>&lt;string name="session_token"&gt;<span class="string">eyJhbGciOiJIUzI...</span>&lt;/string&gt;</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="outcome glass-panel fade-in-scroll" id="outcome">
+            <div class="outcome-content">
+                <h2>Project <span class="highlight">Outcome</span></h2>
+                <p>Identified multiple security flaws across test applications, including improper data handling and insecure communications. Delivered a detailed vulnerability assessment report and recommended best practices to improve mobile app security.</p>
+                <div class="quote">
+                    "The project provides a practical guide for developers and testers to adopt an attacker’s mindset and secure Android apps more effectively."
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Built for the Android Application Penetration Testing Project</p>
+    </footer>
+
+    <script src="/portfolio/script.js"></script>
+</body>
+</html>

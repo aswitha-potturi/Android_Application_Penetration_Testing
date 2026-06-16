@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">VulnerableApp</string>
+    <!-- Vulnerability: Hardcoded API Key in strings.xml -->
+    <string name="google_maps_key">AIzaSyB-EXAMPLE_KEY_DO_NOT_USE_IN_PROD</string>
+</resources>
